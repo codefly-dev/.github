@@ -12,7 +12,7 @@ import (
 	"sort"
 
 	"github.com/codefly-dev/core/agents/services"
-	builderv0 "github.com/codefly-dev/core/generated/go/codefly/services/builder/v0"
+	builderv1 "github.com/codefly-dev/core/generated/go/codefly/services/builder/v1"
 )
 
 type manifestFile struct {
@@ -61,7 +61,7 @@ func verifyRender(destination, environment, namespace string) ([]manifestFile, e
 		return nil, errors.New("rendered tree is empty")
 	}
 
-	profile := builderv0.KubernetesOutputProfile_KUBERNETES_OUTPUT_PROFILE_RESTRICTED_PORTABLE_V1
+	profile := builderv1.KubernetesOutputProfile_KUBERNETES_OUTPUT_PROFILE_RESTRICTED_PORTABLE_V1
 	validation := services.ValidateKubernetesManifestTree(
 		context.Background(),
 		destination,
@@ -72,7 +72,7 @@ func verifyRender(destination, environment, namespace string) ([]manifestFile, e
 		"",
 		"",
 	)
-	if validation.GetStaticValidation() != builderv0.KubernetesManifestValidation_STATUS_PASSED {
+	if validation.GetStaticValidation() != builderv1.KubernetesManifestValidation_STATUS_PASSED {
 		return nil, fmt.Errorf("restricted Core validation failed: %v", validation.GetViolations())
 	}
 	if !validation.GetRestricted() {
@@ -148,7 +148,7 @@ func inventoryFiles(root string) ([]manifestFile, error) {
 	return files, nil
 }
 
-func compareBundleInventory(want []manifestFile, got []*builderv0.KubernetesManifestFile) error {
+func compareBundleInventory(want []manifestFile, got []*builderv1.KubernetesManifestFile) error {
 	if len(want) != len(got) {
 		return fmt.Errorf("Core inventory contains %d files; exact inventory contains %d", len(got), len(want))
 	}
