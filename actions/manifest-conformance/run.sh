@@ -29,7 +29,7 @@ go test -json ./... |
   jq -jr 'select(.Action == "output") | .Output'
 
 if ! GOWORK=off go list -mod=readonly -m github.com/codefly-dev/core >/dev/null 2>&1; then
-  echo "manifest-conformance: plugin go.mod must require github.com/codefly-dev/core v0.2.59 or newer." >&2
+  echo "manifest-conformance: plugin go.mod must require github.com/codefly-dev/core v0.19.39 or newer." >&2
   exit 1
 fi
 

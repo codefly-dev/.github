@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	builderv0 "github.com/codefly-dev/core/generated/go/codefly/services/builder/v0"
+	builderv1 "github.com/codefly-dev/core/generated/go/codefly/services/builder/v1"
 )
 
 func TestManifestGuardRender(t *testing.T) {
@@ -13,7 +13,7 @@ func TestManifestGuardRender(t *testing.T) {
 	if destination == "" {
 		t.Skip("run by the manifest guard")
 	}
-	profile := builderv0.KubernetesOutputProfile_KUBERNETES_OUTPUT_PROFILE_RESTRICTED_PORTABLE_V1
+	profile := builderv1.KubernetesOutputProfile_KUBERNETES_OUTPUT_PROFILE_RESTRICTED_PORTABLE_V1
 	if got, want := os.Getenv("CODEFLY_MANIFEST_PROFILE"), profile.String(); got != want {
 		t.Fatalf("profile = %q, want %q", got, want)
 	}
