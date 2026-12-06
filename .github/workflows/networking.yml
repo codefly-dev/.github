@@ -20,7 +20,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: codefly-dev/sdk-go
-          ref: b2709f78ad52ce4341348b67de6482811b918b0f # endpoint and raw transport checks
+          ref: ef3d1e4575ae7a00e3f065502aa1848427738cea # exact transport paths include framework route directories
           path: sdk
           persist-credentials: false
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
